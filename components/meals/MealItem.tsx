@@ -1,7 +1,6 @@
 import Link from "next/link";
 import Image from "next/image";
-
-import classes from "./meal-item.module.css";
+import classes from "./mealItem.module.css";
 interface Props {
   title: string;
   slug: string;

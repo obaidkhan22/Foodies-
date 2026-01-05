@@ -1,7 +1,9 @@
-import React from "react";
-import classes from "./page.module.css";
 import Link from "next/link";
-const Meals = () => {
+import classes from "./page.module.css";
+import { getMeals } from "@/lib/meals";
+import MealsGrid from "@/components/meals/MealsGrid";
+const Meals = async () => {
+  const meals = await getMeals();
   return (
     <>
       <header className={classes.header}>
@@ -16,7 +18,9 @@ const Meals = () => {
           <Link href="/meals/share">Share Your Favorite Recipe</Link>
         </p>
       </header>
-      <main className={classes.main}></main>
+      <main className={classes.main}>
+        <MealsGrid meals={meals} />
+      </main>
     </>
   );
 };
