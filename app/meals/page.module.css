@@ -36,9 +36,6 @@
 .loading {
   text-align: center;
   animation: loading 1.2s ease-in-out infinite;
-  font-size: 1.8rem;
-  letter-spacing: 0.2cm;
-  font-weight: 600;
 }
 
 @keyframes loading {

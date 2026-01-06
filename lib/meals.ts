@@ -6,10 +6,3 @@ export const getMeals = async () => {
   await new Promise((resolve) => setTimeout(resolve, 5000));
   return db.prepare<[], Meal>("SELECT * FROM meals").all();
 };
-
-export const getMeal = async (slug: string) => {
-  await new Promise((resolve) => setTimeout(resolve, 5000));
-  return db
-    .prepare<[string], Meal>(`SELECT * FROM meals WHERE slug=?`)
-    .get(slug);
-};

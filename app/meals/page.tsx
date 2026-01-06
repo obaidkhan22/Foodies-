@@ -2,12 +2,8 @@ import Link from "next/link";
 import classes from "./page.module.css";
 import { getMeals } from "@/lib/meals";
 import MealsGrid from "@/components/meals/MealsGrid";
-import { Suspense } from "react";
 const Meals = async () => {
   const meals = await getMeals();
-  return <MealsGrid meals={meals} />;
-};
-const MealsPage = async () => {
   return (
     <>
       <header className={classes.header}>
@@ -23,12 +19,10 @@ const MealsPage = async () => {
         </p>
       </header>
       <main className={classes.main}>
-        <Suspense fallback={<p className={classes.loading}>Loading...</p>}>
-          <Meals />
-        </Suspense>
+        <MealsGrid meals={meals} />
       </main>
     </>
   );
 };
 
-export default MealsPage;
+export default Meals;
