@@ -7,7 +7,7 @@ export const getMeals = async () => {
   return db.prepare<[], Meal>("SELECT * FROM meals").all();
 };
 
-export const getMeal = (slug: string) => {
+export const getMeal = async (slug: string) => {
   return db
     .prepare<[string], Meal>("SELECT * FROM meals WHERE slug=?")
     .get(slug);
