@@ -1,12 +1,14 @@
 import { getMeal } from "@/lib/meals";
 import Image from "next/image";
 import classes from "./page.module.css";
+import { notFound } from "next/navigation";
 interface Props {
   params: Promise<{ slug: string }>;
 }
 const MealDetails = async ({ params }: Props) => {
   const { slug } = await params;
   const meal = await getMeal(slug);
+  if (!meal) notFound();
   if (meal)
     return (
       <>
