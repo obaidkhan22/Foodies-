@@ -1,25 +1,19 @@
-.controls {
-  display: flex;
-  align-items: flex-start;
-  gap: 1.5rem;
-  margin-bottom: 1rem;
+.picker input {
+  display: block;
+  margin-bottom: 10px;
 }
-
-.picker .input {
-  display: none;
-}
-
-.picker .button {
+.picker input::file-selector-button {
   border: 0;
-  padding: 0.5rem 1.5rem;
+  padding: 0.4rem 1.5rem;
+  margin-left: -14px;
+  border-radius: 10px;
   background: #a4abb9;
-  border-radius: 2px;
   cursor: pointer;
-  font: inherit;
+  font: 0.8rem;
 }
 
-.picker .button:hover,
-.picker .button:focus {
+.picker input::file-selector-button:hover,
+.picker input::file-selector-button:focus {
   background: #b3b9c6;
 }
 

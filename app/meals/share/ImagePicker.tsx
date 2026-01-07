@@ -1,25 +1,47 @@
 "use client";
-import { useRef } from "react";
+import { ChangeEvent, useRef, useState } from "react";
 import classes from "./imagePicker.module.css";
-const ImagePicker = ({ name, label }: { name: string; label: string }) => {
+import Image from "next/image";
+const ImagePicker = () => {
   const imageInputRef = useRef<HTMLInputElement>(null);
+  const [pickedImage, setPickedImage] = useState<string | null>(null);
 
-  const handleClick = () => {
-    imageInputRef.current?.click();
+  const handleImage = (e: ChangeEvent<HTMLInputElement>) => {
+    if (!e.target.files) {
+      setPickedImage(null);
+      return;
+    }
+    const file = e.target.files[0];
+    const fileReader = new FileReader();
+    fileReader.onload = () => {
+      if (typeof fileReader.result === "string") {
+        setPickedImage(fileReader.result);
+      }
+    };
+    fileReader.readAsDataURL(file);
   };
   return (
     <div className={classes.picker}>
       <div className={classes.controls}>
         <input
-          className={classes.input}
+          className={`${classes.input}`}
           type="file"
           ref={imageInputRef}
-          name={name}
+          name="image"
           accept="image/png, image/jpg"
+          onChange={handleImage}
+          required
         />
-        <button type="button" onClick={handleClick} className={classes.button}>
-          Pick an Image
-        </button>
+        <div className={classes.preview}>
+          {!pickedImage && <p>No image picked yet.</p>}
+          {pickedImage && (
+            <Image
+              src={pickedImage || ""}
+              alt="An image picked by the usesr."
+              fill
+            />
+          )}
+        </div>
       </div>
     </div>
   );
