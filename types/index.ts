@@ -8,3 +8,13 @@ export interface Meal {
   creator: string;
   creator_email: string;
 }
+
+export interface MealData {
+  name: FormDataEntryValue;
+  email: FormDataEntryValue;
+  title: FormDataEntryValue;
+  summary: FormDataEntryValue;
+  instructions: FormDataEntryValue;
+  image: File;
+  slug?: string;
+}

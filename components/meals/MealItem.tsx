@@ -15,6 +15,7 @@ export default function MealItem({
   summary,
   creator,
 }: Props) {
+  console.log(image);
   return (
     <article className={classes.meal}>
       <header>

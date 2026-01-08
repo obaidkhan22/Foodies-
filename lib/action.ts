@@ -1,7 +1,17 @@
+import { redirect } from "next/navigation";
+import { saveMeal } from "./meals";
+
 export const shareMeal = async (formData: FormData) => {
   "use server";
   const mealData = {
-    title: formData.get("title"),
+    name: formData.get("name")!,
+    email: formData.get("email")!,
+    title: formData.get("title")!,
+    summary: formData.get("summary")!,
+    instructions: formData.get("instructions")!,
+    image: formData.get("image")! as File,
   };
-  console.log(mealData);
+
+  await saveMeal(mealData);
+  redirect("/meals");
 };
