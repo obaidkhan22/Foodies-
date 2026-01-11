@@ -1,5 +1,6 @@
 import { redirect } from "next/navigation";
 import { saveMeal } from "./meals";
+import { revalidatePath } from "next/cache";
 
 export const shareMeal = async (formData: FormData) => {
   "use server";
@@ -14,5 +15,6 @@ export const shareMeal = async (formData: FormData) => {
   };
 
   await saveMeal(mealData);
+  revalidatePath("/meals");
   redirect("/meals");
 };

@@ -4,6 +4,11 @@ import { getMeals } from "@/lib/meals";
 import MealsGrid from "@/components/meals/MealsGrid";
 import { Suspense } from "react";
 
+export const metadata = {
+  title: "All Meals",
+  description: "Discover delicious meals around the world.",
+};
+
 const Meals = () => {
   const meals = getMeals();
   return <MealsGrid meals={meals} />;

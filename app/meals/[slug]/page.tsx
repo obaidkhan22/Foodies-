@@ -2,6 +2,20 @@ import { getMeal } from "@/lib/meals";
 import Image from "next/image";
 import classes from "./page.module.css";
 import { notFound } from "next/navigation";
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ slug: string }>;
+}) {
+  const { slug } = await params;
+  const meal = await getMeal(slug);
+
+  return {
+    title: meal?.title,
+    description: meal?.summary,
+  };
+}
 interface Props {
   params: Promise<{ slug: string }>;
 }
