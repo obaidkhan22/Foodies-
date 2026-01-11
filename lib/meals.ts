@@ -5,8 +5,7 @@ import fs from "node:fs";
 import xss from "xss";
 const db = sql("meals.db");
 
-export const getMeals = async () => {
-  await new Promise((resolve) => setTimeout(resolve, 5000));
+export const getMeals = () => {
   return db.prepare<[], Meal>("SELECT * FROM meals").all();
 };
 

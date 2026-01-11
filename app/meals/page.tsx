@@ -4,8 +4,8 @@ import { getMeals } from "@/lib/meals";
 import MealsGrid from "@/components/meals/MealsGrid";
 import { Suspense } from "react";
 
-const Meals = async () => {
-  const meals = await getMeals();
+const Meals = () => {
+  const meals = getMeals();
   return <MealsGrid meals={meals} />;
 };
 const MealsPage = async () => {

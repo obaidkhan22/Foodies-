@@ -3,6 +3,7 @@ import { saveMeal } from "./meals";
 
 export const shareMeal = async (formData: FormData) => {
   "use server";
+
   const mealData = {
     name: formData.get("name")!,
     email: formData.get("email")!,
